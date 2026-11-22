@@ -159,10 +159,9 @@ window.CODEGOLF_MODEL_INFO = {
     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
   },
   "mistralai/mistral-large-4-0": {
-    "checked_on": "2026-10-27",
-    "note": "Weights announced for the end of October 2026; release not yet confirmed.",
-    "open_weight": null,
-    "source_url": "https://mistral.ai/news/mistral-large-4/"
+    "checked_on": "2026-11-21",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
   },
   "mistralai/mistral-medium-3-5": {
     "checked_on": "2026-10-27",
@@ -305,9 +304,10 @@ window.CODEGOLF_MODEL_INFO = {
     "source_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
   },
   "qwen/qwen3.8-max": {
-    "checked_on": "2026-10-27",
+    "checked_on": "2026-11-21",
+    "note": "Qwen3.8-2.4T-A95B weights are published, but its model card describes Qwen3.8-Max as a hosted version with additional vision and non-thinking capabilities. Exact hosted checkpoint availability is not confirmed.",
     "open_weight": null,
-    "source_url": "https://openrouter.ai/qwen/qwen3.8-max"
+    "source_url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
   },
   "radixark/daisyrose-27b": {
     "checked_on": "2026-11-21",
@@ -330,9 +330,14 @@ window.CODEGOLF_MODEL_INFO = {
     "source_url": "https://huggingface.co/tencent/Hy3-preview"
   },
   "tencent/hy4": {
-    "checked_on": "2026-11-06",
-    "open_weight": null,
-    "source_url": "https://openrouter.ai/tencent/hy4"
+    "checked_on": "2026-11-21",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/tencent/Hy4"
+  },
+  "tencent/hy4-flash": {
+    "checked_on": "2026-11-21",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/tencent/Hy4-flash"
   },
   "tencent/hy4-preview": {
     "checked_on": "2026-10-27",

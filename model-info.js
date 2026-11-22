@@ -309,6 +309,11 @@ window.CODEGOLF_MODEL_INFO = {
     "open_weight": null,
     "source_url": "https://openrouter.ai/qwen/qwen3.8-max"
   },
+  "radixark/daisyrose-27b": {
+    "checked_on": "2026-11-21",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B"
+  },
   "reflection/beam-1.0-501b-a23b": {
     "checked_on": "2026-10-27",
     "open_weight": true,
@@ -338,6 +343,11 @@ window.CODEGOLF_MODEL_INFO = {
     "checked_on": "2026-10-27",
     "open_weight": true,
     "source_url": "https://huggingface.co/thinkingmachines/Inkling"
+  },
+  "thinkingmachines/inkling-2-mini": {
+    "checked_on": "2026-11-21",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
   },
   "unbiased/pareto": {
     "checked_on": "2026-10-27",

@@ -3,6 +3,11 @@
 // Missing catalog links are not proof of closed weights. Review source and checked_on together.
 // Keep exact model IDs: do not infer weight availability from a provider or family name.
 window.CODEGOLF_MODEL_INFO = {
+  "qwen/qwen4-35b-a3b": {
+    "checked_on": "2026-12-04",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+  },
   "anthropic/claude-fable-5": {
     "checked_on": "2026-10-27",
     "open_weight": null,

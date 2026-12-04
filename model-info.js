@@ -158,6 +158,11 @@ window.CODEGOLF_MODEL_INFO = {
     "open_weight": true,
     "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
   },
+  "minimax/minimax-m4": {
+    "checked_on": "2026-12-03",
+    "open_weight": null,
+    "source_url": "https://github.com/MiniMax-AI/MiniMax-M4"
+  },
   "mistralai/mistral-large-4-0": {
     "checked_on": "2026-11-21",
     "open_weight": true,
@@ -423,5 +428,10 @@ window.CODEGOLF_MODEL_INFO = {
     "checked_on": "2026-10-27",
     "open_weight": true,
     "source_url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+  },
+  "z-ai/glm-5.4": {
+    "checked_on": "2026-12-03",
+    "open_weight": null,
+    "source_url": "https://z.ai/blog/glm-5.4?lang=en"
   }
 };

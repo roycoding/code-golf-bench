@@ -330,6 +330,7 @@
         <div>
           <section class="panel">
             <h2>The Basic Loop</h2>
+            <p>Version 0.1.1 corrects Racket namespace handling and reselects and rescores saved candidates. No new model responses are needed for this correction.</p>
             <div class="steps">
               <div class="step">
                 <h3>A course defines the holes</h3>
@@ -341,7 +342,7 @@
               </div>
               <div class="step">
                 <h3>The model returns raw source</h3>
-                <p>The final answer is saved as the submitted file. The benchmark does not format, normalize, or rewrite the source before counting or running it.</p>
+                <p>Each candidate is generated without execution tools, test feedback, or an opportunity to revise. The final answer is saved as the submitted file. The benchmark does not format, normalize, or rewrite the source before counting or running it.</p>
               </div>
               <div class="step">
                 <h3>The runner executes the submission</h3>
@@ -368,6 +369,7 @@
           <section class="panel">
             <h2>Course and Leaderboard Scores</h2>
             <p>A course score is the sum of its hole scores. The leaderboard keeps the best result for each model on each course, preferring lower score, then more holes and tests passed, then fewer raw bytes.</p>
+            <p>Choosing the best whole run uses its final public-plus-private score. Results therefore reflect the best observed configuration, rather than an average over repeated runs. Requested reasoning effort and token limits differ across models and do not guarantee equal inference compute.</p>
             <p>The combined view ranks models that have results for every available course by total score. Course tabs rank models within one language/course. Selecting a model opens course-level results, and selecting a course shows hole-by-hole detail.</p>
           </section>
         </div>

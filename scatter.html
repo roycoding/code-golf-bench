@@ -1315,8 +1315,10 @@
       for (const slider of [xMinSlider, xMaxSlider]) {
         slider.addEventListener("input", () => {
           xAxisAuto = false;
-          let min = Number(xMinSlider.value);
-          let max = Number(xMaxSlider.value);
+          // Only read the slider being moved: the other slider may have rounded
+          // its bound to a coarse step (including zero for small minimums).
+          let min = Number(slider === xMinSlider ? slider.value : xMinInput.value);
+          let max = Number(slider === xMaxSlider ? slider.value : xMaxInput.value);
           const step = Number(slider.step);
           if (min >= max) {
             if (slider === xMinSlider) min = Math.min(min, Math.max(0, max - step));

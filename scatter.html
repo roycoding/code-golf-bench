@@ -209,15 +209,17 @@
       }
 
       .axis-controls {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: end;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
         gap: 12px;
       }
 
       .axis-control {
         display: grid;
-        gap: 5px;
+        grid-column: 1;
+        grid-template-columns: 7ch 132px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
         color: var(--muted);
         font-size: 12px;
         font-weight: 800;
@@ -237,11 +239,13 @@
       }
 
       .axis-control input {
-        width: 148px;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
       }
 
       .axis-control input[type="range"] {
-        min-height: auto;
+        cursor: pointer;
         border: 0;
         background: transparent;
         padding: 0;
@@ -249,9 +253,14 @@
       }
 
       .axis-button {
+        grid-column: 2;
         background: var(--gold);
         cursor: pointer;
         text-transform: uppercase;
+      }
+
+      #auto-x {
+        grid-row: 1;
       }
 
       .axis-button[aria-pressed="false"] {
@@ -478,6 +487,27 @@
       }
 
       @media (max-width: 760px) {
+        .axis-controls {
+          grid-template-columns: 1fr;
+        }
+
+        .axis-control {
+          grid-template-columns: auto 132px;
+          gap: 2px;
+        }
+
+        .axis-control input[type="range"] {
+          grid-column: 1 / -1;
+        }
+
+        #auto-x {
+          grid-row: auto;
+        }
+
+        .axis-button {
+          grid-column: 1;
+        }
+
         body {
           background-attachment: scroll;
         }
@@ -596,8 +626,16 @@
       <section class="panel" id="axis-panel" aria-label="Cost axis controls">
         <span class="panel-label" id="axis-panel-label">X-axis cost range (USD per hole)</span>
         <div class="axis-controls">
-          <label class="axis-control">Minimum<input id="x-min" type="number" min="0" step="0.001" inputmode="decimal"><input id="x-min-slider" type="range" min="0"></label>
-          <label class="axis-control">Maximum<input id="x-max" type="number" min="0" step="0.001" inputmode="decimal"><input id="x-max-slider" type="range" min="0"></label>
+          <div class="axis-control">
+            <label for="x-min">Minimum</label>
+            <input id="x-min" type="number" min="0" step="0.001" inputmode="decimal">
+            <input id="x-min-slider" aria-label="Minimum" type="range" min="0">
+          </div>
+          <div class="axis-control">
+            <label for="x-max">Maximum</label>
+            <input id="x-max" type="number" min="0" step="0.001" inputmode="decimal">
+            <input id="x-max-slider" aria-label="Maximum" type="range" min="0">
+          </div>
           <button class="axis-button" id="auto-x" type="button">Auto scale</button>
           <button class="axis-button" id="include-free" type="button" aria-pressed="false">Free models <span aria-hidden="true">off</span></button>
         </div>

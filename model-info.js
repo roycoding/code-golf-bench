@@ -88,6 +88,11 @@ window.CODEGOLF_MODEL_INFO = {
     "open_weight": true,
     "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
   },
+  "deepseek/deepseek-v4.1-flash-1214": {
+    "checked_on": "2026-12-14",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main"
+  },
   "google/gemini-3-flash-preview": {
     "checked_on": "2026-10-27",
     "open_weight": null,
@@ -267,6 +272,11 @@ window.CODEGOLF_MODEL_INFO = {
     "checked_on": "2026-10-27",
     "open_weight": null,
     "source_url": "https://openrouter.ai/openai/gpt-6.1-terra-pro"
+  },
+  "openai/gpt-6.3-astra": {
+    "checked_on": "2026-12-14",
+    "open_weight": null,
+    "source_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
   },
   "openai/gpt-oss-120b:free": {
     "checked_on": "2026-10-27",

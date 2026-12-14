@@ -254,6 +254,10 @@
         text-transform: uppercase;
       }
 
+      .axis-button[aria-pressed="false"] {
+        background: var(--panel-2);
+      }
+
       .filter {
         display: inline-flex;
         align-items: center;
@@ -595,6 +599,7 @@
           <label class="axis-control">Minimum<input id="x-min" type="number" min="0" step="0.001" inputmode="decimal"><input id="x-min-slider" type="range" min="0"></label>
           <label class="axis-control">Maximum<input id="x-max" type="number" min="0" step="0.001" inputmode="decimal"><input id="x-max-slider" type="range" min="0"></label>
           <button class="axis-button" id="auto-x" type="button">Auto scale</button>
+          <button class="axis-button" id="include-free" type="button" aria-pressed="false">Free models <span aria-hidden="true">off</span></button>
         </div>
       </section>
 
@@ -616,6 +621,7 @@
       const xMinSlider = document.querySelector("#x-min-slider");
       const xMaxSlider = document.querySelector("#x-max-slider");
       const autoXButton = document.querySelector("#auto-x");
+      const freeButton = document.querySelector("#include-free");
       const plotModeInputs = [...document.querySelectorAll('input[name="plot-mode"]')];
       const xMetricInputs = [...document.querySelectorAll('input[name="x-metric"]')];
       const scaleMarkersInput = document.querySelector("#scale-markers");
@@ -633,6 +639,7 @@
       let plotMode = params.get("mode") === "courses" ? "courses" : "combined";
       let xMetric = params.get("x") === "latency" ? "latency" : "cost";
       let scaleMarkers = params.get("size") === "alternate";
+      let includeFree = params.get("free") === "1";
 
       function modelKey(result) {
         return String(result.model_key || result.model || result.variant || result.run || "");
@@ -771,6 +778,8 @@
         else url.searchParams.delete("x");
         if (scaleMarkers) url.searchParams.set("size", "alternate");
         else url.searchParams.delete("size");
+        if (includeFree) url.searchParams.set("free", "1");
+        else url.searchParams.delete("free");
         window.history.replaceState(null, "", url.href);
       }
 
@@ -1250,6 +1259,8 @@
         for (const input of plotModeInputs) input.checked = input.value === plotMode;
         for (const input of xMetricInputs) input.checked = input.value === xMetric;
         scaleMarkersInput.checked = scaleMarkers;
+        freeButton.setAttribute("aria-pressed", String(includeFree));
+        freeButton.querySelector("span").textContent = includeFree ? "on" : "off";
         markerSizeLabel.textContent = `Scale marker size by ${alternateMetricLabel()}`;
         const metricName = xMetricLabel();
         document.title = xMetric === "cost" ? "Score vs Cost per Hole" : "Score vs API Latency";
@@ -1269,7 +1280,9 @@
         const combined = plotMode === "combined"
           ? combinedPoints(selectedResults, selectedCourseList())
           : { points: selectedResults, incomplete: 0 };
-        const candidatePoints = combined.points;
+        const candidatePoints = includeFree
+          ? combined.points
+          : combined.points.filter((point) => apiCost(point) !== 0);
         const plottablePoints = candidatePoints.filter((result) => xValue(result) !== null && Number.isFinite(Number(result.score)));
         const missing = candidatePoints.length - plottablePoints.length;
         const xAxis = xAxisLimits(plottablePoints);
@@ -1310,6 +1323,11 @@
       }
       autoXButton.addEventListener("click", () => {
         xAxisAuto = true;
+        render();
+      });
+      freeButton.addEventListener("click", () => {
+        includeFree = !includeFree;
+        updateUrl();
         render();
       });
       for (const slider of [xMinSlider, xMaxSlider]) {

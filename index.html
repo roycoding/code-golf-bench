@@ -289,10 +289,15 @@
         overflow-wrap: anywhere;
       }
 
+      .leaderboard-controls,
       .tabs {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
+      }
+
+      .leaderboard-controls {
+        justify-content: space-between;
         margin: 0 0 14px;
       }
 
@@ -328,8 +333,13 @@
         height: 20px;
       }
 
-      .tab[aria-selected="true"] {
+      .tab[aria-selected="true"],
+      .tab:has(#open-only:checked) {
         background: var(--gold);
+      }
+
+      #open-only {
+        accent-color: var(--ink);
       }
 
       .course-tab:not(.is-counted) .tab:not([aria-selected="true"]) {
@@ -491,7 +501,10 @@
         <div class="metric"><span>Holes</span><strong id="holes">-</strong></div>
       </section>
 
-      <nav class="tabs" id="tabs" aria-label="Leaderboard views"></nav>
+      <div class="leaderboard-controls">
+        <nav class="tabs" id="tabs" aria-label="Leaderboard views"></nav>
+        <label class="tab"><input type="checkbox" id="open-only">Open weights only</label>
+      </div>
 
       <div class="table-wrap">
         <table>
@@ -646,10 +659,12 @@
         return [...best.values()];
       }
 
-      const results = bestResultPerModelCourse(rawResults);
-      const courses = [...new Set(results.map(courseKey))].sort();
+      const allResults = bestResultPerModelCourse(rawResults);
+      const openOnly = document.querySelector("#open-only");
+      openOnly.checked = new URLSearchParams(window.location.search).get("ow") === "1";
+      const courses = [...new Set(allResults.map(courseKey))].sort();
       let selectedCourses = selectedCoursesFromUrl();
-      const testSets = [...new Set(results.map((result) => result.test_set).filter(Boolean))];
+      const testSets = [...new Set(allResults.map((result) => result.test_set).filter(Boolean))];
       document.querySelector("#test-set-label").textContent = testSets.includes("all")
         ? "Scores include public and private tests."
         : "Scores use private tests.";
@@ -667,22 +682,25 @@
         return courses.filter((course) => selectedCourses.has(course));
       }
 
-      function updateCoursesUrl() {
+      function updateUrl() {
         const url = new URL(window.location.href);
         if (selectedCourses.size === courses.length) {
           url.searchParams.delete("courses");
         } else {
           url.searchParams.set("courses", selectedCourseList().join(","));
         }
+        if (openOnly.checked) url.searchParams.set("ow", "1");
+        else url.searchParams.delete("ow");
         window.history.replaceState(null, "", url.href);
         updateScatterLink();
       }
 
       function updateScatterLink() {
         const selected = selectedCourseList();
-        scatterLink.href = selected.length === courses.length
-          ? "scatter.html"
-          : `scatter.html?courses=${encodeURIComponent(selected.join(","))}`;
+        const url = new URL("scatter.html", window.location.href);
+        if (selected.length !== courses.length) url.searchParams.set("courses", selected.join(","));
+        if (openOnly.checked) url.searchParams.set("ow", "1");
+        scatterLink.href = url.href;
       }
 
       function rankedCourseResults(course) {
@@ -693,11 +711,15 @@
       }
 
       const courseRanks = new Map();
-      for (const course of courses) {
-        courseRanks.set(
-          course,
-          new Map(rankedCourseResults(course).map((result) => [modelKey(result), result.rank])),
-        );
+      let results;
+      function filterModels() {
+        results = openOnly.checked ? allResults.filter(CodegolfDetails.hasOpenWeights) : allResults;
+        for (const course of courses) {
+          courseRanks.set(
+            course,
+            new Map(rankedCourseResults(course).map((result) => [modelKey(result), result.rank])),
+          );
+        }
       }
 
       function buildCombinedRows() {
@@ -847,7 +869,7 @@
             if (sortState.key === `course:${course}` && !toggle.checked) {
               sortState = { key: "rank", direction: "asc" };
             }
-            updateCoursesUrl();
+            updateUrl();
             renderTabs();
             renderTable();
           });
@@ -978,6 +1000,12 @@
         markSortHeader();
       }
 
+      openOnly.addEventListener("change", () => {
+        filterModels();
+        updateUrl();
+        renderTable();
+      });
+      filterModels();
       renderTabs();
       updateScatterLink();
       renderTable();

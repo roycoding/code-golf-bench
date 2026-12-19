@@ -20,6 +20,8 @@
     <title>Score vs Cost or Latency</title>
     <link rel="icon" type="image/png" href="code_golf_bench_background1.png">
     <script src="results.js"></script>
+    <script src="model-info.js"></script>
+    <script src="model-details.js"></script>
     <style>
       :root {
         color-scheme: dark;
@@ -557,7 +559,7 @@
         </p>
         <div class="header-nav">
           <nav class="view-switcher" aria-label="Benchmark views">
-            <a class="view-link" href="index.html">
+            <a class="view-link" id="leaderboard-link" href="index.html">
               <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
                 <path d="M4 5h16v14H4zM4 10h16M9 5v14"></path>
               </svg>
@@ -596,6 +598,7 @@
         <div class="filters">
           <label class="filter"><input name="plot-mode" type="radio" value="courses">Course results</label>
           <label class="filter"><input name="plot-mode" type="radio" value="combined" checked>Combined model score</label>
+          <label class="filter"><input type="checkbox" id="open-only">Open weights only</label>
         </div>
       </section>
 
@@ -650,6 +653,8 @@
     <script>
       const rawResults = window.CODEGOLF_RESULTS || [];
       const params = new URLSearchParams(window.location.search);
+      const openOnly = document.querySelector("#open-only");
+      openOnly.checked = params.get("ow") === "1";
       const filters = document.querySelector("#filters");
       const svg = document.querySelector("#plot");
       const chartWrap = document.querySelector("#chart-wrap");
@@ -821,6 +826,8 @@
         else url.searchParams.delete("size");
         if (includeFree) url.searchParams.set("free", "1");
         else url.searchParams.delete("free");
+        if (openOnly.checked) url.searchParams.set("ow", "1");
+        else url.searchParams.delete("ow");
         window.history.replaceState(null, "", url.href);
       }
 
@@ -1317,7 +1324,13 @@
           : "X-axis average API latency range (seconds per request)";
         renderFilters();
         const selected = new Set(selectedCourseList());
-        const selectedResults = results.filter((result) => selected.has(courseKey(result)));
+        const leaderboardUrl = new URL("index.html", window.location.href);
+        if (openOnly.checked) leaderboardUrl.searchParams.set("ow", "1");
+        if (selected.size !== courses.length) leaderboardUrl.searchParams.set("courses", [...selected].join(","));
+        document.querySelector("#leaderboard-link").href = leaderboardUrl.href;
+        const selectedResults = results.filter((result) =>
+          selected.has(courseKey(result)) && (!openOnly.checked || CodegolfDetails.hasOpenWeights(result))
+        );
         const combined = plotMode === "combined"
           ? combinedPoints(selectedResults, selectedCourseList())
           : { points: selectedResults, incomplete: 0 };
@@ -1403,6 +1416,10 @@
           render();
         });
       }
+      openOnly.addEventListener("change", () => {
+        updateUrl();
+        render();
+      });
       scaleMarkersInput.addEventListener("change", () => {
         scaleMarkers = scaleMarkersInput.checked;
         updateUrl();

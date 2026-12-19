@@ -17,12 +17,16 @@ window.CodegolfDetails = (() => {
     return id ? `https://openrouter.ai/${id}` : "";
   }
 
+  function hasOpenWeights(result) {
+    return window.CODEGOLF_MODEL_INFO?.[modelId(result)]?.open_weight === true;
+  }
+
   function annotations(result, full = false) {
     const id = modelId(result);
     const info = window.CODEGOLF_MODEL_INFO?.[id];
     const url = openRouterUrl(result);
     const parts = [];
-    if (info?.open_weight === true) {
+    if (hasOpenWeights(result)) {
       parts.push(full
         ? `<a class="open-weight-badge" href="${escape(info.source_url)}" target="_blank" rel="noopener noreferrer" title="Open weights · checked ${escape(info.checked_on)} · view source (opens in a new tab)" aria-label="${escape(id)}: open weights, view source (opens in a new tab)">Open weights</a>`
         : `<span class="open-weight-badge" title="Open weights · checked ${escape(info.checked_on)} · source on model page" aria-label="Open weights">OW</span>`);
@@ -66,5 +70,5 @@ window.CodegolfDetails = (() => {
     return `<td class="number${clean ? " zero-penalty" : ""}">${clean ? '<span class="zero-penalty-mark" role="img" aria-label="Zero penalty points" title="Zero penalty points">✓</span> ' : ""}${escape(formattedScore)}</td>`;
   }
 
-  return { modelId, openRouterUrl, annotations, evaluationDate, dateCell, testedTitle, zeroPenalty, scoreCell };
+  return { modelId, openRouterUrl, hasOpenWeights, annotations, evaluationDate, dateCell, testedTitle, zeroPenalty, scoreCell };
 })();

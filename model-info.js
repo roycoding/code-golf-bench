@@ -133,6 +133,11 @@ window.CODEGOLF_MODEL_INFO = {
     "open_weight": null,
     "source_url": "https://openrouter.ai/google/gemini-3.8-flash"
   },
+  "google/gemini-helium": {
+    "checked_on": "2026-12-19",
+    "open_weight": null,
+    "source_url": "https://deepmind.google/models/model-cards/gemini-helium/"
+  },
   "google/gemini-4-argon": {
     "checked_on": "2026-10-27",
     "open_weight": null,
@@ -147,6 +152,11 @@ window.CODEGOLF_MODEL_INFO = {
     "checked_on": "2026-10-27",
     "open_weight": null,
     "source_url": "https://openrouter.ai/inception/mercury-2.5-preview"
+  },
+  "meta/muse-glimmer-1.5": {
+    "checked_on": "2026-12-19",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/main"
   },
   "meta/muse-glimmer-30b": {
     "checked_on": "2026-10-27",

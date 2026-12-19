@@ -173,6 +173,16 @@ window.CODEGOLF_MODEL_INFO = {
     "open_weight": null,
     "source_url": "https://github.com/MiniMax-AI/MiniMax-M4"
   },
+  "mistralai/mistral-5-flash": {
+    "checked_on": "2026-12-19",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/tree/main"
+  },
+  "mistralai/mistral-5-nano": {
+    "checked_on": "2026-12-19",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/tree/main"
+  },
   "mistralai/mistral-large-4-0": {
     "checked_on": "2026-11-21",
     "open_weight": true,

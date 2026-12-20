@@ -313,6 +313,11 @@ window.CODEGOLF_MODEL_INFO = {
     "open_weight": null,
     "source_url": "https://openrouter.ai/particle-ai/particle-1"
   },
+  "prime-intellect/intellect-4": {
+    "checked_on": "2026-12-20",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+  },
   "poolside/laguna-xs-2.1": {
     "checked_on": "2026-10-27",
     "open_weight": true,

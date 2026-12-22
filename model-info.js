@@ -38,6 +38,11 @@ window.CODEGOLF_MODEL_INFO = {
     "open_weight": null,
     "source_url": "https://openrouter.ai/anthropic/claude-opus-5.5"
   },
+  "anthropic/claude-opus-5.6": {
+    "checked_on": "2026-12-21",
+    "open_weight": null,
+    "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  },
   "anthropic/claude-sonnet-4.6": {
     "checked_on": "2026-10-27",
     "open_weight": null,
@@ -52,6 +57,11 @@ window.CODEGOLF_MODEL_INFO = {
     "checked_on": "2026-10-27",
     "open_weight": null,
     "source_url": "https://openrouter.ai/anthropic/claude-sonnet-5.5"
+  },
+  "anthropic/claude-sonnet-5.6": {
+    "checked_on": "2026-12-21",
+    "open_weight": null,
+    "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
   },
   "bytedance-seed/seed-2.0-code": {
     "checked_on": "2026-10-27",

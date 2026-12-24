@@ -394,6 +394,11 @@ window.CODEGOLF_MODEL_INFO = {
     "open_weight": true,
     "source_url": "https://huggingface.co/tencent/Hy4-flash"
   },
+  "tencent/hy4.1-flash": {
+    "checked_on": "2026-12-24",
+    "open_weight": true,
+    "source_url": "https://huggingface.co/tencent/Hy4.1-flash/tree/main"
+  },
   "tencent/hy4-preview": {
     "checked_on": "2026-10-27",
     "open_weight": true,

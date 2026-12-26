@@ -228,6 +228,11 @@ window.CODEGOLF_MODEL_INFO = {
     "open_weight": true,
     "source_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
   },
+  "moonshotai/kimi-k3.2-flash": {
+    "checked_on": "2026-12-25",
+    "open_weight": null,
+    "source_url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+  },
   "nvidia/nemotron-3-ultra-550b-a55b": {
     "checked_on": "2026-10-27",
     "open_weight": true,
